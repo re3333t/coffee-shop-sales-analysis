@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import pathlib
+folder_path=pathlib.Path(__file__).parent/"figures"
+folder_path.mkdir(exist_ok=True)
+df = pd.read_csv('coffee-shop-sales-revenue.csv',sep="|")
+print(df.head())
+print(df.shape)
+print(df.isna().sum())
+print(df.duplicated().sum())
+print(df["transaction_qty"].le(0).sum())
+print(df["unit_price"].le(0).sum())
+df["revenue"]=df["transaction_qty"]*df["unit_price"]
+print(df.head())
+print(round((df["revenue"].sum())))
+print(round((df["transaction_qty"].sum())))
+best_selling=df.groupby("product_id")["transaction_qty"].sum()
+print(best_selling.idxmax())
+revenue_by_product=df.groupby("product_id")["revenue"].sum()
+print(revenue_by_product.idxmax())
+top_five=df.nlargest(5,"transaction_qty")
+print(top_five)
+top_five.plot(color="green", rot=0)
+plt.savefig(folder_path/"top_five_products.png",dpi=300)
+fig2,ax2=plt.subplots()
+top_five.revenue.plot(ax=ax2,color="blue",rot=0)
+ax2.set_title("top 5 products by revenue")
+ax2.set_xlabel("product_id")
+ax2.set_ylabel("revenue($)")
+plt.savefig(folder_path/"highest_revenue.png",dpi=300)
+plt.show()
