@@ -44,9 +44,21 @@ revenue_by_product(p) = sum(revenue_i where product_id_i = p)
 
 The highest-revenue product is the product ID with the greatest `revenue_by_product`.
 
-## Top five transaction rows
+## Top five products
 
-The script selects the five individual rows with the largest `transaction_qty`. This is a row-level ranking, not a ranking of products by their aggregated quantity.
+Top five products by quantity sold:
+
+```text
+top_five_by_quantity = quantity_by_product.nlargest(5)
+```
+
+Top five products by revenue:
+
+```text
+top_five_by_revenue = revenue_by_product.nlargest(5)
+```
+
+Both rankings use product-level totals, not individual transaction rows.
 
 ## Data checks
 
